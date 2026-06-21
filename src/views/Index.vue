@@ -85,6 +85,13 @@
             <div class="action-desc">制作更高效的生存工具</div>
             <div class="action-cost">需要: 20木材, 10石头</div>
           </div>
+          
+          <div class="action-card special" @click="goToExpedition">
+            <div class="action-icon">🎯</div>
+            <div class="action-title">远征指挥中心</div>
+            <div class="action-desc">编组队伍、规划路线、管理远征</div>
+            <div class="action-hint">点击进入指挥中心</div>
+          </div>
         </div>
       </div>
       
@@ -134,7 +141,10 @@
 
 <script setup>
 import { ref, onMounted } from 'vue';
+import { useRouter } from 'vue-router';
 import { ElMessage, ElMessageBox } from 'element-plus';
+
+const router = useRouter();
 
 const resources = ref({
   food: 100,
@@ -224,6 +234,10 @@ const craftTools = () => {
   if (performAction('制作工具', { wood: 20, stone: 10 }, {}, 120000)) {
     addMessage('工具制作完成！你的工作效率提高了。');
   }
+};
+
+const goToExpedition = () => {
+  router.push('/expedition');
 };
 
 const exploreCell = (index) => {
@@ -427,6 +441,27 @@ onMounted(() => {
 .action-cost {
   font-size: 12px;
   color: #999;
+}
+
+.action-card.special {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+}
+
+.action-card.special .action-title,
+.action-card.special .action-desc {
+  color: white;
+}
+
+.action-card.special:hover {
+  border-color: #ffd700;
+  box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+}
+
+.action-hint {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.8);
+  font-weight: bold;
 }
 
 .map-panel {
